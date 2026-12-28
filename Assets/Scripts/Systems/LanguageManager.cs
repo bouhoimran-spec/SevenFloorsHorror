@@ -25,7 +25,7 @@ namespace SevenFloorsHorror.Systems
         public const string PrefLanguageKey = "Game_SelectedLanguage";
         public const string PrefLanguageChosenKey = "Game_LanguageChosen";
 
-        public GameLanguage CurrentLanguage { get; private set; } = GameLanguage.Arabic;
+        public GameLanguage CurrentLanguage { get; private set; } = GameLanguage.English;
         public bool IsRTL => CurrentLanguage == GameLanguage.Arabic;
         public bool HasChosenLanguage => PlayerPrefs.GetInt(PrefLanguageChosenKey, 0) == 1;
 
@@ -70,7 +70,7 @@ namespace SevenFloorsHorror.Systems
 
         private void LoadLanguage()
         {
-            int saved = PlayerPrefs.GetInt(PrefLanguageKey, (int)GameLanguage.Arabic);
+            int saved = PlayerPrefs.GetInt(PrefLanguageKey, (int)GameLanguage.English);
             CurrentLanguage = (GameLanguage)Mathf.Clamp(saved, 0, 4);
         }
 
